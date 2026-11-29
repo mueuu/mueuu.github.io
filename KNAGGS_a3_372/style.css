@@ -1,0 +1,187 @@
+body{
+    background-color: rgb(136, 68, 68);
+}
+
+#banner {
+    position: relative;
+    left: 100px;
+}
+
+#gameboard {
+    height: 600px;
+    width: 600px;
+    margin: 40px;
+    overflow: hidden;
+    position: relative;
+    cursor: crosshair;
+    border: solid black 5px;
+    background-image: url("img/back.png");
+}
+
+#object1 {
+    position: absolute;
+    transition: 1s;
+    width: 48px;
+    left: 255Px;
+    top: 437px;
+    z-index: 1;
+    animation-name: path1;
+    animation-duration: 5s;
+    animation-play-state: paused;
+    animation-iteration-count: infinite;
+}
+
+#object1:hover {
+    rotate: -20deg;
+}
+
+#object2 {
+    position:absolute;
+    transition: 1s;
+    left: 215px;
+    top: 100px;
+    z-index: 1;
+    animation-name: path2;
+    animation-duration: 5s;
+    animation-play-state: paused;
+    animation-iteration-count: infinite;
+}
+
+#object2:hover {
+    rotate: 30deg;
+}
+
+#object3 {
+    position:absolute;
+    transition: 1s;
+    left: 380px;
+    top: 120px;
+    z-index: 1;
+    animation-name: path3;
+    animation-duration: 4s;
+    animation-play-state: paused;
+    animation-iteration-count: infinite;
+}
+
+#object3:hover {
+    rotate: 20deg;
+}
+
+#boxes {
+    position:absolute;
+    width: 600px;
+    left: 0px;
+    top: 0px;
+    z-index: 2;
+    pointer-events: none;
+    clip-path: polygon(0% 40%,
+    15% 45%, 25% 55%, 40% 60%, 60% 60%, 75% 55%, 85% 45%, 100% 40%,
+    100% 100%, 0% 100%);
+}
+
+#boxes2 {
+    position:absolute;
+    width: 600px;
+    left: 0px;
+    top: 0px;
+    z-index: 2;
+    pointer-events: none;
+    clip-path: polygon(12% 20%,
+    20% 17%, 35% 14%, 50% 12%, 65% 14%, 80% 17%, 88% 20%, 88% 45%, 12% 45%
+)}
+
+#score {
+    height:175px;
+    width:250px;
+    position:fixed;
+    top: 40px;
+    left: 670px;
+    padding: 1px 20px;
+    color: lightgray;
+    border: solid black 5px;
+    font-size: 1em;
+    background-color: rgb(105, 0, 0);
+    font-family: helvetica;
+    box-shadow: 10px 10px 10px #370000;
+}
+
+#endscreen {
+    background-color: rgb(171, 171, 171);
+    width: 600px;
+    height: 600px;
+    top:40px;
+    left:48px;
+    position:absolute;
+    opacity: .8;
+    display:none;
+    z-index: 3;
+    border: solid black 5px;
+    text-align: center;
+    
+    color: black;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+#cursor-image {
+    position: fixed;
+    width: 600px;
+    height: auto;
+    pointer-events: none;
+    z-index: 9998;
+    left: 0;
+    top: 0;
+}
+
+#bubbles {
+    position: fixed;
+    width: 100px;
+    height: auto;
+    pointer-events: none;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    display: none;
+    
+}
+
+@keyframes path1 {
+        0%      {margin-top: 0px;}
+        10%     {margin-top: 0px;}
+        20%     {margin-top: 0px;}
+        30%     {margin-top: -50px;}
+        40%     {margin-top: 0px;}
+        50%     {margin-top: -0px;}
+        60%     {margin-top: -0px;}
+        70%     {margin-top: -50px;}
+        80%     {margin-top: -50px;}
+        90%     {margin-top: 0px;}
+        100%    {margin-top: 0px;}
+}
+
+@keyframes path2 {
+        0%      {margin-top: 0px;}
+        10%     {margin-top: 80px;}
+        20%     {margin-top: 0px;}
+        30%     {margin-top: 0px;}
+        40%     {margin-top: 0px;}
+        50%     {margin-top: 0px;}
+        60%     {margin-top: 60px;}
+        70%     {margin-top: 60px;}
+        80%     {margin-top: 0px;}
+        90%     {margin-top: 70px;}
+        100%    {margin-top: 0px;}
+}
+
+@keyframes path3 {
+        0%      {margin-top: 0px;}
+        10%     {margin-top: 0px;}
+        20%     {margin-top: 90px;}
+        30%     {margin-top: 0px;}
+        40%     {margin-top: 0px;}
+        50%     {margin-top: -0px;}
+        60%     {margin-top: 90px;}
+        70%     {margin-top: 50px;}
+        80%     {margin-top: 35px;}
+        90%     {margin-top: 0px;}
+        100%    {margin-top: 0px;}
+}

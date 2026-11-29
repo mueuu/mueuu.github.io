@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Room Designer</title>
+  <style>
+    :root{--bg:#f4f6f8;--panel:#ffffff;--accent:#2b8cff}
+    html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg)}
+    .app{display:grid;grid-template-columns:280px 1fr 260px;gap:12px;height:100vh;padding:12px;box-sizing:border-box}
+    .panel{background:var(--panel);border-radius:10px;box-shadow:0 6px 18px rgba(20,30,40,0.08);padding:12px;display:flex;flex-direction:column}
+    .palette{gap:8px;display:flex;flex-direction:column}
+    .palette button{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;border:1px solid #eee;background:#fff;cursor:pointer}
+    .palette button:hover{box-shadow:0 4px 10px rgba(30,40,60,0.06)}
+    .palette canvas{width:44px;height:40px}
+    .toolbar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+    .toolbar > *{padding:8px;border-radius:8px;border:1px solid #e6eef8;background:#fff}
+    #roomCanvas{background:linear-gradient(#efefef,#f9f9f9);border-radius:10px;width:100%;height:100%;display:block;touch-action:none}
+    .props{gap:8px;display:flex;flex-direction:column}
+    label{font-size:13px;color:#333}
+    input[type=color]{height:36px;width:100%;border:0;padding:0}
+    input[type=range]{width:100%}
+    .stack-controls{display:flex;gap:6px}
+    .muted{font-size:13px;color:#666}
+    .small{font-size:13px;padding:6px 8px}
+    .footer{margin-top:auto;font-size:12px;color:#666}
+    .hint{font-size:12px;color:#555}
+    .topBar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+    .btn{cursor:pointer}
+    .btn.primary{background:var(--accent);color:#fff;border:0}
+    .flex{display:flex}
+    .center{align-items:center;justify-content:center}
+    .kbd{background:#f1f5f9;padding:4px 6px;border-radius:6px;border:1px solid #e6eef8;font-size:12px}
+
+    /* dark mode */
+    body.dark {
+      --bg: #222;
+      --panel: #2e2e2e;
+      --accent: #2b8cff;
+      color: #ddd;
+    }
+    body.dark .panel {
+      background: var(--panel);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    }
+    body.dark .palette button,
+    body.dark .toolbar > *,
+    body.dark input[type=color],
+    body.dark input[type=range],
+    body.dark .small {
+      background: #3a3a3a;
+      border: 1px solid #555;
+      color: #ddd;
+    }
+    body.dark label,
+    body.dark .muted,
+    body.dark .hint {
+      color: #ccc;
+    }
+    body.dark .footer {
+      color: #aaa;
+    }
+
+    body.dark .panel.palette .muted {
+  color: #d0d0d0 !important; /* "Tips" label */
+}
+body.dark .panel.palette ul,
+body.dark .panel.palette ul li {
+  color: #b8b8b8 !important; /* bullet text */
+}
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- LEFT: Palette -->
+    <div class="panel palette" style="min-height:0">
+      <div class="topBar">
+        <strong>Furniture</strong>
+        <div style="margin-left:auto" class="hint">Click to add</div>
+      </div>
+      <div id="furnitureList"></div>
+      <hr />
+      <div class="toolbar">
+        <button id="undoBtn" class="small">Undo</button>
+        <button id="redoBtn" class="small">Redo</button>
+        <button id="clearBtn" class="small">Clear</button>
+      </div>
+      <div style="height:12px"></div>
+      <div class="muted">Tips</div>
+      <ul style="padding-left: 16px;
+          margin: 6px 0 0 0;
+          color: #444;
+          font-size: 10px;       
+          line-height: 1.3;      
+          list-style-position: inside;">
+        <li>Click furniture then click canvas to place.</li>
+        <li>Drag to move. Use the knob to rotate the selected item.</li>
+        <li>Scale, hue, rotation, and flip via the right-hand properties panel.</li>
+      </ul>
+    </div>
+
+    <!-- CENTER: Canvas -->
+    <div class="panel" style="position:relative;overflow:hidden">
+      <div class="topBar">
+        <div style="font-weight:600">Your Room Designer</div>
+        <div style="margin-left:auto;display:flex;gap:8px">
+          <button id="darkModeBtn" class="small">Dark/Light Mode</button>
+        </div>
+      </div>
+      <canvas id="roomCanvas"></canvas>
+      <div style="position:absolute;right:18px;bottom:18px;background:rgba(255,255,255,0.9);padding:8px;border-radius:8px;border:1px solid #eee;font-size:13px">
+        Canvas: <span id="cw">0</span>×<span id="ch">0</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: Properties -->
+    <div class="panel props" style="min-height:0">
+      <div style="font-weight:600">Properties</div>
+      <div id="noSelection" class="muted">No furniture selected</div>
+      <div id="propsPanel" style="display:none">
+        <label>ID: <span id="propId"></span></label>
+        <label>Hue (deg)</label>
+        <input type="range" id="hueRange" min="0" max="360" value="0">
+        <label>Rotation <span id="rotVal">0</span>°</label>
+        <input type="range" id="rotRange" min="-180" max="180" value="0">
+        <label>Scale <span id="scaleVal">1.00</span></label>
+        <input type="range" id="scaleRange" min="0.2" max="3" step="0.01" value="1">
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="bringFront" class="small">Bring to front</button>
+          <button id="sendBack" class="small">Send to back</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="deleteBtn" class="small">Delete</button>
+          <button id="duplicateBtn" class="small">Duplicate</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="flipBtn" class="small">Flip</button>
+        </div>
+      </div>
+
+      <!-- ADDED: Canvas background color controls (only new lines) -->
+      <hr />
+      <div style="font-weight:600">Canvas Background</div>
+      <label>Wall Color</label>
+      <input type="color" id="wallColorPicker" value="#f8fafc">
+      <label>Floor Color</label>
+      <input type="color" id="floorColorPicker" value="#efe7db">
+
+      <div class="footer">Made with &lt;canvas&gt; — click a furniture type, then click or drag on the canvas to place it.</div>
+    </div>
+  </div>
+
+
+
+<script>
+/*dark mode toggle*/
+document.getElementById('darkModeBtn').addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+})
+
+const canvas = document.getElementById('roomCanvas');
+const ctx = canvas.getContext('2d');
+let rc = null;
+const cwSpan = document.getElementById('cw');
+const chSpan = document.getElementById('ch');
+let DPR = window.devicePixelRatio || 1;
+
+/* ====== ADDED: background color state + pickers wiring ====== */
+let wallColor = '#f8fafc';   // default matches previous hardcoded color
+let floorColor = '#efe7db';  // default matches previous hardcoded color
+const wallColorPicker = document.getElementById('wallColorPicker');
+const floorColorPicker = document.getElementById('floorColorPicker');
+if (wallColorPicker) wallColorPicker.addEventListener('input', (e) => { wallColor = e.target.value; draw(); });
+if (floorColorPicker) floorColorPicker.addEventListener('input', (e) => { floorColor = e.target.value; draw(); });
+/* ============================================================ */
+
+function resizeCanvas(){
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.style.width = (rect.width - 24) + 'px';
+  canvas.style.height = (rect.height - 56) + 'px';
+  const cssW = rect.width - 24;
+  const cssH = rect.height - 56;
+  canvas.width = Math.round(cssW * DPR);
+  canvas.height = Math.round(cssH * DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  cwSpan.textContent = Math.round(canvas.width/DPR);
+  chSpan.textContent = Math.round(canvas.height/DPR);
+  rc = rough.canvas(canvas);
+  draw();
+}
+window.addEventListener('resize', resizeCanvas);
+
+const FURNITURE_TYPES = [
+  {id:'sofa',  name:'Sofa',  w:160, h:70,  imgSrc:'img/couch.png'},
+  {id:'table', name:'Table', w:110, h:70,  imgSrc:'img/table.png'},
+  {id:'bed',   name:'Bed',   w:180, h:120, imgSrc:'img/bed.png'},
+  {id:'lamp',  name:'Lamp',  w:36,  h:80,  imgSrc:'img/lamp.png'},
+  {id:'rug',   name:'Rug',   w:200, h:140, imgSrc:'img/rug.png'},
+  {id:'chair', name:'Chair', w:60,  h:60,  imgSrc:'img/chair.png'},
+  {id:'plant', name:'Plant', w:48,  h:80,  imgSrc:'img/plant.png'}
+];
+FURNITURE_TYPES.forEach(ft=>{
+  ft.img = new Image();
+  ft.img.src = ft.imgSrc;
+  ft.img.addEventListener('load', ()=> draw());
+});
+
+let items = [];
+let selectedId = null;
+let currentTool = null;
+let dragOffset = {x:0,y:0};
+let mode = 'idle';
+let history = [], redoStack = [];
+const KNOB_DIST = 28;
+const KNOB_RADIUS = 9;
+
+function uid(){ return 'i'+Math.random().toString(36).slice(2,9); }
+function findType(id){ return FURNITURE_TYPES.find(t=>t.id===id); }
+
+const furnitureList = document.getElementById('furnitureList');
+FURNITURE_TYPES.forEach(ft=>{
+  const btn = document.createElement('button');
+  btn.className = 'flex center';
+  btn.title = ft.name;
+  btn.innerHTML = `<canvas width=88 height=72></canvas><div style="text-align:left"><div style="font-weight:600">${ft.name}</div><div class=muted style=font-size:12px>${ft.w}×${ft.h}</div></div>`;
+  const pc = btn.querySelector('canvas');
+  pc.style.width='66px'; pc.style.height='48px';
+  const pctx = pc.getContext('2d');
+  const drawPreview = ()=>{
+    pctx.clearRect(0,0,88,72);
+    const img = ft.img;
+    if(img && img.complete){
+      const maxW=64, maxH=44;
+      let sw = img.width, sh = img.height;
+      let scale = Math.min(maxW/sw, maxH/sh, 1);
+      const dw = (sw*scale)|0, dh = (sh*scale)|0;
+      const dx = Math.round((88-dw)/2), dy = Math.round((72-dh)/2);
+      pctx.drawImage(img, dx, dy, dw, dh);
+    } else {
+      pctx.fillStyle = '#eee'; pctx.fillRect(10,10,68,52);
+    }
+  };
+  ft.img.addEventListener('load', drawPreview);
+  drawPreview();
+  btn.addEventListener('click', ()=>{ currentTool = ft.id; document.body.style.cursor = 'crosshair'; });
+  furnitureList.appendChild(btn);
+});
+
+const noSelection = document.getElementById('noSelection');
+const propsPanel = document.getElementById('propsPanel');
+const propIdSpan = document.getElementById('propId');
+const hueRange = document.getElementById('hueRange');
+const rotRange = document.getElementById('rotRange');
+const rotVal = document.getElementById('rotVal');
+const scaleRange = document.getElementById('scaleRange');
+const scaleVal = document.getElementById('scaleVal');
+const flipBtn = document.getElementById('flipBtn');
+
+function showProps(item){
+  if(!item){ noSelection.style.display='block'; propsPanel.style.display='none'; return; }
+  noSelection.style.display='none'; propsPanel.style.display='block';
+  propIdSpan.textContent = item.id;
+  hueRange.value = item.hue || 0;
+  rotRange.value = Math.round(item.rotation || 0);
+  rotVal.textContent = rotRange.value;
+  scaleRange.value = item.scale || 1;
+  scaleVal.textContent = Number(scaleRange.value).toFixed(2);
+}
+
+hueRange.addEventListener('input', ()=>{ const it = items.find(i=>i.id===selectedId); if(!it) return; it.hue = Number(hueRange.value); pushHistory(); draw(); });
+rotRange.addEventListener('input', ()=>{ const it = items.find(i=>i.id===selectedId); if(!it) return; it.rotation = Number(rotRange.value); rotVal.textContent = rotRange.value; draw(); });
+scaleRange.addEventListener('input', ()=>{ const it = items.find(i=>i.id===selectedId); if(!it) return; it.scale = Number(scaleRange.value); scaleVal.textContent = Number(scaleRange.value).toFixed(2); draw(); });
+
+flipBtn.addEventListener('click', () => {
+  if(!selectedId) return;
+  const it = items.find(i=>i.id===selectedId);
+  if(!it) return;
+  it.flipH = !it.flipH;
+  pushHistory();
+  draw();
+});
+
+// === EDITED: clear button now also resets the colors and color pickers ===
+document.getElementById('clearBtn').addEventListener('click', ()=>{ 
+  items=[]; 
+  selectedId=null; 
+  // reset colors to defaults
+  wallColor = '#f8fafc';
+  floorColor = '#efe7db';
+  if (wallColorPicker) wallColorPicker.value = wallColor;
+  if (floorColorPicker) floorColorPicker.value = floorColor;
+  pushHistory(); 
+  showProps(null); 
+  draw(); 
+});
+document.getElementById('undoBtn').addEventListener('click', undo);
+document.getElementById('redoBtn').addEventListener('click', redo);
+document.getElementById('deleteBtn').addEventListener('click', ()=>{ if(!selectedId) return; items = items.filter(i=>i.id!==selectedId); selectedId=null; pushHistory(); showProps(null); draw(); });
+document.getElementById('duplicateBtn').addEventListener('click', ()=>{ const it = items.find(i=>i.id===selectedId); if(!it) return; const copy = JSON.parse(JSON.stringify(it)); copy.id = uid(); copy.x += 20; copy.y += 20; items.push(copy); pushHistory(); draw(); });
+document.getElementById('bringFront').addEventListener('click', ()=>{ if(!selectedId) return; const idx = items.findIndex(i=>i.id===selectedId); if(idx>=0){ const [it]=items.splice(idx,1); items.push(it); pushHistory(); draw(); }});
+document.getElementById('sendBack').addEventListener('click', ()=>{ if(!selectedId) return; const idx = items.findIndex(i=>i.id===selectedId); if(idx>=0){ const [it]=items.splice(idx,1); items.unshift(it); pushHistory(); draw(); }});
+
+window.addEventListener('keydown',(e)=>{ if(e.key==='Delete' || e.key==='Backspace'){ if(selectedId){ items = items.filter(i=>i.id!==selectedId); selectedId=null; pushHistory(); showProps(null); draw(); } }});
+
+canvas.addEventListener('pointerdown', pointerDown);
+canvas.addEventListener('pointermove', pointerMove);
+canvas.addEventListener('pointerup', pointerUp);
+canvas.addEventListener('pointercancel', pointerUp);
+canvas.addEventListener('dblclick', e=>{ const p = toCanvasPos(e); const hit = hitTest(p.x,p.y); if(hit){ selectedId = hit.id; showProps(hit); }});
+
+function toCanvasPos(e){ const rect = canvas.getBoundingClientRect(); return { x: (e.clientX - rect.left), y: (e.clientY - rect.top) }; }
+function computeKnobCenter(item){ const relX=0; const relY= - (item.h || findType(item.type).h)/2 - KNOB_DIST; const theta=(item.rotation||0)*Math.PI/180; const s=item.scale||1; const rx=relX*Math.cos(theta)-relY*Math.sin(theta); const ry=relX*Math.sin(theta)+relY*Math.cos(theta); return { x:item.x+rx*s, y:item.y+ry*s }; }
+function pointInKnob(px, py, item){ const k=computeKnobCenter(item); const dx=px-k.x, dy=py-k.y; return dx*dx+dy*dy<=(KNOB_RADIUS*KNOB_RADIUS); }
+
+let rotatingItem=null, rotateStartAngle=0, rotateStartRotation=0;
+function pointerDown(e){
+  const p = toCanvasPos(e);
+  if(currentTool){ const ft=findType(currentTool); const it={id:uid(), type:ft.id, x:p.x, y:p.y, scale:1, rotation:0, hue:0, w:ft.w, h:ft.h}; items.push(it); selectedId=it.id; currentTool=null; pushHistory(); showProps(it); draw(); return; }
+  for(let i=items.length-1;i>=0;i--){ const it=items[i]; if(pointInKnob(p.x,p.y,it) && it.id===selectedId){ rotatingItem=it; rotateStartAngle=Math.atan2(p.y-it.y, p.x-it.x); rotateStartRotation=it.rotation||0; mode='rotating'; canvas.setPointerCapture(e.pointerId); return; } }
+  const hit=hitTest(p.x,p.y);
+  if(hit){ selectedId=hit.id; showProps(hit); mode='dragging'; dragOffset.x=p.x-hit.x; dragOffset.y=p.y-hit.y; canvas.setPointerCapture(e.pointerId); draw(); return; }
+  selectedId=null; showProps(null); draw();
+}
+function pointerMove(e){
+  const p=toCanvasPos(e);
+  if(mode==='dragging' && selectedId){ const it=items.find(i=>i.id===selectedId); if(!it) return; it.x=p.x-dragOffset.x; it.y=p.y-dragOffset.y; draw(); return; }
+  if(mode==='rotating' && rotatingItem){ const cx=rotatingItem.x, cy=rotatingItem.y; const currentAng=Math.atan2(p.y-cy, p.x-cx); let delta=currentAng-rotateStartAngle; let newRot=rotateStartRotation+(delta*180/Math.PI); if(newRot>180) newRot-=360*Math.floor(newRot/360); if(newRot<-180) newRot+=360*Math.ceil(-newRot/360); rotatingItem.rotation=newRot; if(selectedId===rotatingItem.id){ rotRange.value=Math.round(newRot); rotVal.textContent=Math.round(newRot); } draw(); return; }
+  let overKnob=false;
+  for(let i=items.length-1;i>=0;i--){ const it=items[i]; if(it.id===selectedId && pointInKnob(p.x,p.y,it)){ overKnob=true; break; } }
+  canvas.style.cursor=overKnob?'grab':(currentTool?'crosshair':'default');
+}
+function pointerUp(e){ if(mode==='dragging'||mode==='rotating') pushHistory(); mode='idle'; rotatingItem=null; try{canvas.releasePointerCapture&&canvas.releasePointerCapture(e.pointerId);}catch(_){ } }
+function hitTest(x,y){ for(let i=items.length-1;i>=0;i--){ const it=items[i]; if(pointInItem(x,y,it)) return it; } return null; }
+function pointInItem(x,y,it){ const dx=x-it.x, dy=y-it.y, r=-(it.rotation||0)*Math.PI/180; const cos=Math.cos(r), sin=Math.sin(r); const lx=(dx*cos-dy*sin)/(it.scale||1), ly=(dx*sin+dy*cos)/(it.scale||1); const w=it.w||findType(it.type).w, h=it.h||findType(it.type).h; return lx>-w/2 && lx<w/2 && ly>-h/2 && ly<h/2; }
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width/DPR,canvas.height/DPR);
+  const W=canvas.width/DPR, H=canvas.height/DPR;
+  /* ====== UPDATED to use chosen colors (only functional change) ====== */
+  ctx.save(); 
+  ctx.fillStyle=wallColor; 
+  ctx.fillRect(0,0,W,H*0.6); 
+  ctx.fillStyle=floorColor; 
+  ctx.fillRect(0,H*0.6,W,H*0.4); 
+  ctx.restore();
+  items.forEach(it=>{ drawImageItem(it); 
+    
+  });
+}
+
+function drawImageItem(item){
+  const ft=findType(item.type);
+  if(!ft) return; const img=ft.img; if(!img || !img.complete) return;
+  const w=ft.w, h=ft.h;
+  ctx.save();
+  ctx.translate(item.x,item.y);
+  ctx.rotate((item.rotation||0)*Math.PI/180);
+  ctx.scale((item.flipH?-1:1)*(item.scale||1), item.scale||1);
+
+  ctx.save();
+  ctx.shadowColor='rgba(0,0,0,0.12)'; ctx.shadowBlur=8; ctx.shadowOffsetY=4;
+  ctx.filter=`hue-rotate(${item.hue||0}deg)`;
+  ctx.drawImage(img,-w/2,-h/2,w,h);
+  ctx.filter='none'; ctx.restore();
+
+  if(item.id===selectedId){
+    ctx.strokeStyle='#2b8cff'; ctx.lineWidth=1/DPR; ctx.setLineDash([6,4]);
+    ctx.strokeRect(-w/2-6,-h/2-6,w+12,h+12); ctx.setLineDash([]);
+    const knobY=-h/2-KNOB_DIST;
+    ctx.fillStyle='#fff'; ctx.strokeStyle='#2b8cff'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(0,knobY,KNOB_RADIUS,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#2b8cff'; ctx.font=`12px Arial`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('⤾',0,knobY);
+  }
+
+  ctx.restore();
+}
+
+function pushHistory(){ history.push(JSON.stringify(items)); if(history.length>150) history.shift(); redoStack=[]; }
+function undo(){ if(history.length<=1) return; redoStack.push(history.pop()); items=JSON.parse(history[history.length-1]); items.forEach(it=>{ it.hue=it.hue||0; it.scale=it.scale||1; it.rotation=it.rotation||0; const ft=findType(it.type); if(ft){ it.w=ft.w; it.h=ft.h; } }); selectedId=null; showProps(null); draw(); }
+function redo(){ if(redoStack.length===0) return; const s=redoStack.pop(); history.push(s); items=JSON.parse(s); items.forEach(it=>{ it.hue=it.hue||0; it.scale=it.scale||1; it.rotation=it.rotation||0; const ft=findType(it.type); if(ft){ it.w=ft.w; it.h=ft.h; } }); selectedId=null; showProps(null); draw(); }
+
+function init(){ resizeCanvas(); history=[JSON.stringify(items)]; redoStack=[]; }
+init();
+FURNITURE_TYPES.forEach(ft=>ft.img.addEventListener('load',()=>draw()));
+new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Carousel Projector</title>
+        <link href="style.css" rel="stylesheet" type="text/css">
+        <link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js"></script>
+        <script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js"></script>
+        <link rel="stylesheet" href="portrait.css" media="all and (orientation: portrait)">
+        <link rel="stylesheet" href="landscape.css" media="all and (orientation: landscape)">
+        <link rel="stylesheet" href="short.css" media="all and (max-height: 600px)">
+    </head>
+
+    <body>
+
+        
+
+        <div id="device">
+            <img src="img/CarouselProjector.png" id="carousel">
+            <img src="img/pause.png" id="pause">
+
+            <img src="img/b1.png" id="b1">
+            <audio id="sound1"><source src="audio/1.mp3" type="audio/mp3"></audio>
+
+            <img src="img/b2.png" id="b2">
+            <audio id="sound2"><source src="audio/2.mp3" type="audio/mp3"></audio>
+
+            <img src="img/b3.png" id="b3">
+            <audio id="sound3"><source src="audio/3.mp3" type="audio/mp3"></audio>
+
+            <img src="img/b4.png" id="b4">
+            <audio id="sound4"><source src="audio/4.mp3" type="audio/mp3"></audio>
+
+            <img src="img/b5.png" id="b5">
+            <audio id="sound5"><source src="audio/5.mp3" type="audio/mp3"></audio>
+
+            <div class="fact f1">
+                <p>The 4400 is part of the Kodak “Carousel 4000” series of projectors, and released roughly between 1981 and 2004.</p>
+            </div>
+
+            <div class="fact f2">
+                <p>The “Carousel” design — a circular rotating tray for holding 80 or 140 slides — dates back to a patent by a Kodak designer in 1965.</p>
+            </div>
+
+            <div class="fact f3">
+                <p>It introduced improved features compared to earlier models, including remote focus control, forward/reverse slide advance, and compatibility with multiple tray sizes.</p>
+            </div>
+
+            <div class="fact f4">
+                <p>The projector included a “dark-screen shutter” which automatically masks the lamp when no slide is in the gate, improving safety and reducing stray light during tray changes.</p>
+            </div>
+
+            <div class="fact f5">
+                <p>The Kodak Carousel system was originally invented by David E. Hansen, an engineer at Eastman Kodak, who patented the circular slide tray design in 1965.</p>
+            </div>
+        </div>
+        <div id="banner">
+            <h1>Kodak Carousel Slide Projector</h1>
+            <h2>Model 4400</h2>
+        </div>
+    </body>
+
+    <script>
+    $('#pause').click(function(){
+        $('#sound1').trigger("pause").prop("currentTime",0);
+        $('#sound2').trigger("pause").prop("currentTime",0);
+        $('#sound3').trigger("pause").prop("currentTime",0);
+        $('#sound4').trigger("pause").prop("currentTime",0);
+        $('#sound5').trigger("pause").prop("currentTime",0);
+    });
+
+
+    $('#b1').click(function() {
+        $('.f1').show("fade");
+            $('.f2').hide("fade");
+            $('.f3').hide("fade");
+            $('.f4').hide("fade");
+            $('.f5').hide("fade");
+        $('#sound1').trigger("play");
+        $('#sound2').trigger("pause").prop("currentTime",0);
+        $('#sound3').trigger("pause").prop("currentTime",0);
+        $('#sound4').trigger("pause").prop("currentTime",0);
+        $('#sound5').trigger("pause").prop("currentTime",0);
+        
+        $('#pause').css('left', '0px'); 
+        animatePause();
+        animateFact('.f1');
+
+    });
+
+    $('#b2').click(function() {
+        $('.f2').show("fade");
+            $('.f1').hide("fade");
+            $('.f3').hide("fade");
+            $('.f4').hide("fade");
+            $('.f5').hide("fade");
+        $('#sound2').trigger("play");
+        $('#sound1').trigger("pause").prop("currentTime",0);
+        $('#sound3').trigger("pause").prop("currentTime",0);
+        $('#sound4').trigger("pause").prop("currentTime",0);
+        $('#sound5').trigger("pause").prop("currentTime",0);
+        
+        $('#pause').css('left', '0px'); 
+        animatePause();
+        animateFact('.f2');
+
+    });
+
+    $('#b3').click(function() {
+        $('.f3').show("fade");
+            $('.f2').hide("fade");
+            $('.f1').hide("fade");
+            $('.f4').hide("fade");
+            $('.f5').hide("fade");
+        $('#sound3').trigger("play");
+        $('#sound1').trigger("pause").prop("currentTime",0);
+        $('#sound2').trigger("pause").prop("currentTime",0);
+        $('#sound4').trigger("pause").prop("currentTime",0);
+        $('#sound5').trigger("pause").prop("currentTime",0);
+        
+        $('#pause').css('left', '0px'); 
+        animatePause();
+        animateFact('.f3');
+
+    });
+
+    $('#b4').click(function() {
+        $('.f4').show("fade");
+            $('.f2').hide("fade");
+            $('.f3').hide("fade");
+            $('.f1').hide("fade");
+            $('.f5').hide("fade");
+        $('#sound4').trigger("play");
+        $('#sound1').trigger("pause").prop("currentTime",0);
+        $('#sound2').trigger("pause").prop("currentTime",0);
+        $('#sound3').trigger("pause").prop("currentTime",0);
+        $('#sound5').trigger("pause").prop("currentTime",0);
+        
+        $('#pause').css('left', '0px'); 
+        animatePause();
+        animateFact('.f4');
+
+    });
+
+    $('#b5').click(function() {
+        $('.f5').show("fade");
+            $('.f2').hide("fade");
+            $('.f3').hide("fade");
+            $('.f4').hide("fade");
+            $('.f1').hide("fade");
+        $('#sound5').trigger("play");
+        $('#sound1').trigger("pause").prop("currentTime",0);
+        $('#sound2').trigger("pause").prop("currentTime",0);
+        $('#sound3').trigger("pause").prop("currentTime",0);
+        $('#sound4').trigger("pause").prop("currentTime",0);
+        
+        $('#pause').css('left', '0px'); 
+        animatePause();
+        animateFact('.f5');
+
+    });
+
+    function animatePause() {
+        const pause = $('#pause');
+        pause.removeClass('move'); 
+        void pause[0].offsetWidth; 
+        pause.addClass('move');
+    }
+
+    function animateFact(factSelector) {
+    const fact = $(factSelector);
+        $('.fact').hide().removeClass('showing');
+        fact.show();
+        void fact[0].offsetWidth;
+        fact.addClass('showing');
+    }
+    </script>
+
+</html>

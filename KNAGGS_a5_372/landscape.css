@@ -1,0 +1,279 @@
+#banner {
+    width: 450px;
+    height: 120px;
+    position: relative;
+    padding: 20px;
+    margin: 10px;
+    border-radius: 10px;
+    top: 50px;
+    left: 550px;
+    background-color: rgb(175, 223, 238);
+    font-family: 'Questrial', sans-serif;
+    font-style:oblique;
+    color: rgb(51, 84, 104);
+    transition: .5s;
+}
+
+
+body {
+    background-color: rgb(51, 84, 104);
+}
+
+#device {
+    left:50px;
+    top: 50px;
+    width: 1000px;
+    height: 410px;
+    position: relative;
+    transition: .5s;
+  
+}
+
+
+#pause {
+    position: absolute;
+    top: 50px;
+    left: 0px;
+    opacity: 0;
+    transform: scale(0.2);
+    box-shadow: 5px 5px 10px rgb(18, 35, 61);
+    transition: .5s;
+}
+
+#b1 {
+    position: absolute;
+    top: 212px;
+    left: 236px;
+    transition: .5s;
+    animation: button1 3s ease-in-out infinite;
+    animation-play-state: running;
+    animation-delay: 4s;
+}
+
+#b2 {
+    position: absolute;
+    top: 156px;
+    left: 145px;
+    transition: .5s;
+    animation: button2 3s ease-in-out infinite;
+    animation-play-state: running;
+    animation-delay: 2s;
+}
+
+#b3 {
+    position: absolute;
+    top: 312px;
+    left: 80px;
+    transition: .5s;
+    animation: button3 3s ease-in-out infinite;
+    animation-play-state: running;
+    animation-delay: 1s;
+}
+
+#b4 {
+    position: absolute;
+    top: 335px;
+    left: 120px;
+    transition: .5s;
+    animation: button4 3s ease-in-out infinite;
+    animation-play-state: running;
+    animation-delay: 3s;
+}
+
+#b5 {
+    position: absolute;
+    top: 137px;
+    left: 17px;
+    transition: .5s;
+    animation: button5 3s ease-in-out infinite;
+    animation-play-state: running;
+    animation-delay: 0s;
+}
+
+@keyframes movePause {
+    0% {
+    left: 180px;
+    top:-100px;
+    opacity: 0.01;
+    transform: scale(0.2) skewY(-50deg);
+  }
+  100% {
+    left: 660px; 
+    opacity: 1;
+    transform: scale(1) skewY(0deg);
+  }
+}
+
+#pause.move {
+  animation: movePause 1.5s ease-in-out forwards;
+}
+
+@keyframes fadeScaleIn {
+  0% {
+    opacity: 0.01;
+    transform: scale(0.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes moveFact {
+  0% {
+    left: 180px;
+    top: -100px;
+    opacity: 0.01;
+    transform: scale(0.2) skewY(-50deg);
+  }
+  100% {
+    left: 695px;
+    top: 120px; 
+    opacity: 1;
+    transform: scale(1) skewY(0deg);
+  }
+}
+
+.fact {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.2);
+  display: none;
+}
+
+.fact.showing {
+  display: block;
+  animation: moveFact 1.5s ease-in-out forwards;
+}
+
+
+
+
+@keyframes button1 {
+    
+    0%, 100% {
+    transform: translateY(0);
+    filter: brightness(1);
+    }
+    50% {
+    transform: translateY(5px);
+    filter: brightness(1.5);
+    }
+}
+
+@keyframes button2 {
+    
+    0%, 100% {
+    transform: translateY(0);
+    filter: brightness(1);
+    }
+    50% {
+    transform: translateY(15px);
+    filter: brightness(1.5);
+    }
+    
+}
+
+@keyframes button3 {
+
+    0%, 100% {
+    transform: translateY(0);
+    filter: brightness(1);
+    }
+    50% {
+    transform: translateY(-4px);
+    filter: brightness(2);
+    }
+}
+
+@keyframes button4 {
+
+    0%, 100% {
+    transform: translateY(0);
+    filter: brightness(1);
+    }
+    50% {
+    transform: translateY(-5px);
+    filter: brightness(2);
+    }
+}
+
+@keyframes button5 {
+
+    0%, 100% {
+    transform: translateY(0);
+    filter: brightness(1);
+    }
+    50% {
+    transform: translateY(-4px);
+    filter: brightness(2);
+    }
+} 
+
+
+
+.f1 {
+    position: absolute;
+    width: 240px;
+    height: 148px;
+    top: 135px;
+    left: 660px;
+    font-size: 1.1em;
+    color: white;
+    padding: 20px;
+    display: none;
+    font-family: 'Questrial', sans-serif;
+}
+
+.f2 {
+    position: absolute;
+    width: 240px;
+    height: 148px;
+    top: 130px;
+    left: 660px;
+    font-size: 1.1em;
+    color: white;
+    padding: 20px;
+    display: none;
+    font-family: 'Questrial', sans-serif;
+}
+
+.f3 {
+    position: absolute;
+    width: 240px;
+    height: 148px;
+    top: 120px;
+    left: 660px;
+    font-size: 1.1em;
+    color: white;
+    padding: 20px;
+    display: none;
+    font-family: 'Questrial', sans-serif;
+}
+
+.f4 {
+    position: absolute;
+    width: 240px;
+    height: 148px;
+    top: 120px;
+    left: 660px;
+    font-size: 1.1em;
+    color: white;
+    padding: 20px;
+    display: none;
+    font-family: 'Questrial', sans-serif;
+}
+
+.f5 {
+    position: absolute;
+    width: 240px;
+    height: 148px;
+    top: 120px;
+    left: 660px;
+    font-size: 1.1em;
+    color: white;
+    padding: 20px;
+    display: none;
+    font-family: 'Questrial', sans-serif;
+}
+

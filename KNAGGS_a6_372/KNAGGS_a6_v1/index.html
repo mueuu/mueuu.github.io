@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Room Designer — Canvas</title>
+  <style>
+    :root{--bg:#f4f6f8;--panel:#ffffff;--accent:#2b8cff}
+    html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg)}
+    .app{display:grid;grid-template-columns:220px 1fr 260px;gap:12px;height:100vh;padding:12px;box-sizing:border-box}
+    .panel{background:var(--panel);border-radius:10px;box-shadow:0 6px 18px rgba(20,30,40,0.08);padding:12px;display:flex;flex-direction:column}
+    .palette{gap:8px;display:flex;flex-direction:column}
+    .palette button{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;border:1px solid #eee;background:#fff;cursor:pointer}
+    .palette button:hover{box-shadow:0 4px 10px rgba(30,40,60,0.06)}
+    .palette canvas{width:44px;height:40px}
+    .toolbar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+    .toolbar > *{padding:8px;border-radius:8px;border:1px solid #e6eef8;background:#fff}
+    #roomCanvas{background:linear-gradient(#efefef,#f9f9f9);border-radius:10px;width:100%;height:100%;display:block}
+    .props{gap:8px;display:flex;flex-direction:column}
+    label{font-size:13px;color:#333}
+    input[type=color]{height:36px;width:100%;border:0;padding:0}
+    input[type=range]{width:100%}
+    .stack-controls{display:flex;gap:6px}
+    .muted{font-size:13px;color:#666}
+    .small{font-size:13px;padding:6px 8px}
+    .footer{margin-top:auto;font-size:12px;color:#666}
+    .hint{font-size:12px;color:#555}
+    .topBar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+    .btn{cursor:pointer}
+    .btn.primary{background:var(--accent);color:#fff;border:0}
+    .flex{display:flex}
+    .center{align-items:center;justify-content:center}
+    .kbd{background:#f1f5f9;padding:4px 6px;border-radius:6px;border:1px solid #e6eef8;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- LEFT: Palette -->
+    <div class="panel palette" style="min-height:0">
+      <div class="topBar">
+        <strong>Furniture</strong>
+        <div style="margin-left:auto" class="hint">Click to add</div>
+      </div>
+      <div id="furnitureList"></div>
+      <hr />
+      <div class="toolbar">
+        <button id="undoBtn" class="small">Undo</button>
+        <button id="redoBtn" class="small">Redo</button>
+        <button id="clearBtn" class="small">Clear</button>
+      </div>
+      <div style="height:12px"></div>
+      <div class="muted">Tips</div>
+      <ul style="padding-left:18px;margin:6px 0 0 0;color:#444">
+        <li>Click furniture then click canvas to place.</li>
+        <li>Drag to move. Use handles to resize/rotate.</li>
+        <li>Double-click to edit color.</li>
+      </ul>
+    </div>
+
+    <!-- CENTER: Canvas -->
+    <div class="panel" style="position:relative;overflow:hidden">
+      <div class="topBar">
+        <div style="font-weight:600">Room Designer</div>
+        <div style="margin-left:auto;display:flex;gap:8px">
+          <div class="kbd">S</div><div class="hint">Save JSON</div>
+        </div>
+      </div>
+      <canvas id="roomCanvas"></canvas>
+      <div style="position:absolute;right:18px;bottom:18px;background:rgba(255,255,255,0.9);padding:8px;border-radius:8px;border:1px solid #eee;font-size:13px">
+        Canvas: <span id="cw">0</span>×<span id="ch">0</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: Properties -->
+    <div class="panel props" style="min-height:0">
+      <div style="font-weight:600">Properties</div>
+      <div id="noSelection" class="muted">No furniture selected</div>
+      <div id="propsPanel" style="display:none">
+        <label>ID: <span id="propId"></span></label>
+        <label>Color</label>
+        <input type="color" id="colorInput">
+        <label>Rotation <span id="rotVal">0</span>°</label>
+        <input type="range" id="rotRange" min="-180" max="180" value="0">
+        <label>Scale <span id="scaleVal">1.00</span></label>
+        <input type="range" id="scaleRange" min="0.2" max="3" step="0.01" value="1">
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="bringFront" class="small">Bring to front</button>
+          <button id="sendBack" class="small">Send to back</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="deleteBtn" class="small">Delete</button>
+          <button id="duplicateBtn" class="small">Duplicate</button>
+        </div>
+      </div>
+
+      <hr />
+      <div class="muted">Export / Import</div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="exportBtn" class="small">Export JSON</button>
+        <button id="importBtn" class="small">Import JSON</button>
+      </div>
+      <textarea id="jsonArea" placeholder="Paste JSON here to import" style="width:100%;height:120px;margin-top:8px;font-family:monospace;font-size:12px"></textarea>
+
+      <div class="footer">Made with &lt;canvas&gt; — click a furniture type, then click or drag on the canvas to place it.</div>
+    </div>
+  </div>
+
+<script>
+// Simple room designer using canvas. Single-file and self-contained.
+// Furniture model: type, x, y, scale, rotation, color, w,h base
+
+const canvas = document.getElementById('roomCanvas');
+const ctx = canvas.getContext('2d');
+const cwSpan = document.getElementById('cw');
+const chSpan = document.getElementById('ch');
+
+let DPR = window.devicePixelRatio || 1;
+function resizeCanvas(){
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = Math.round(rect.width * DPR);
+  canvas.height = Math.round(rect.height * DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  cwSpan.textContent = Math.round(canvas.width/DPR);
+  chSpan.textContent = Math.round(canvas.height/DPR);
+  draw();
+}
+
+window.addEventListener('resize', resizeCanvas);
+
+// Basic furniture definitions (drawn procedurally)
+const FURNITURE_TYPES = [
+  {id:'sofa', name:'Sofa', w:160,h:70, draw:drawSofa},
+  {id:'table', name:'Table', w:110,h:70, draw:drawTable},
+  {id:'bed', name:'Bed', w:180,h:120, draw:drawBed},
+  {id:'lamp', name:'Lamp', w:36,h:80, draw:drawLamp},
+  {id:'rug', name:'Rug', w:200,h:140, draw:drawRug},
+  {id:'chair', name:'Chair', w:60,h:60, draw:drawChair},
+  {id:'plant', name:'Plant', w:48,h:80, draw:drawPlant}
+];
+
+// State
+let items = []; // placed furniture
+let selectedId = null;
+let currentTool = null; // id of furniture to place
+let dragOffset = {x:0,y:0};
+let mode = 'idle'; // idle, placing, dragging, resizing, rotating
+let history = [], redoStack = [];
+
+// Helpers
+function uid(){return 'i'+Math.random().toString(36).slice(2,9)}
+
+// Create palette UI
+const furnitureList = document.getElementById('furnitureList');
+FURNITURE_TYPES.forEach(ft=>{
+  const btn = document.createElement('button');
+  btn.className='flex center';
+  btn.title = ft.name;
+  btn.innerHTML = `<canvas width=88 height=72></canvas><div style="text-align:left"><div style=font-weight:600>${ft.name}</div><div class=muted style=font-size:12px>${ft.w}×${ft.h}</div></div>`;
+  btn.querySelector('canvas').style.width='66px';
+  btn.querySelector('canvas').style.height='48px';
+  btn.addEventListener('click',()=>{
+    currentTool = ft.id; document.body.style.cursor='crosshair';
+  });
+  furnitureList.appendChild(btn);
+  // draw preview
+  const pctx = btn.querySelector('canvas').getContext('2d');
+  pctx.scale(2,2);
+  pctx.clearRect(0,0,88,72);
+  ft.draw(pctx,44,36,1,'#cbd5e1');
+});
+
+// Properties UI
+const noSelection = document.getElementById('noSelection');
+const propsPanel = document.getElementById('propsPanel');
+const colorInput = document.getElementById('colorInput');
+const rotRange = document.getElementById('rotRange');
+const rotVal = document.getElementById('rotVal');
+const scaleRange = document.getElementById('scaleRange');
+const scaleVal = document.getElementById('scaleVal');
+const propIdSpan = document.getElementById('propId');
+
+function showProps(item){
+  if(!item){ noSelection.style.display='block'; propsPanel.style.display='none'; return; }
+  noSelection.style.display='none'; propsPanel.style.display='block';
+  propIdSpan.textContent = item.id;
+  colorInput.value = item.color || '#c0c0c0';
+  rotRange.value = Math.round(item.rotation || 0);
+  rotVal.textContent = rotRange.value;
+  scaleRange.value = (item.scale||1);
+  scaleVal.textContent = Number(scaleRange.value).toFixed(2);
+}
+
+colorInput.addEventListener('input',()=>{
+  const it = items.find(i=>i.id===selectedId); if(!it) return; it.color = colorInput.value; pushHistory(); draw();});
+rotRange.addEventListener('input',()=>{const it = items.find(i=>i.id===selectedId); if(!it) return; it.rotation = Number(rotRange.value); rotVal.textContent = rotRange.value; pushHistory(); draw();});
+scaleRange.addEventListener('input',()=>{const it = items.find(i=>i.id===selectedId); if(!it) return; it.scale = Number(scaleRange.value); scaleVal.textContent = Number(scaleRange.value).toFixed(2); pushHistory(); draw();});
+
+// toolbar buttons
+document.getElementById('clearBtn').addEventListener('click',()=>{items=[]; selectedId=null; pushHistory(); draw();});
+document.getElementById('undoBtn').addEventListener('click',undo);
+document.getElementById('redoBtn').addEventListener('click',redo);
+document.getElementById('deleteBtn').addEventListener('click',()=>{if(!selectedId) return; items=items.filter(i=>i.id!==selectedId); selectedId=null; pushHistory(); showProps(null); draw();});
+document.getElementById('duplicateBtn').addEventListener('click',()=>{const it = items.find(i=>i.id===selectedId); if(!it) return; const copy = JSON.parse(JSON.stringify(it)); copy.id = uid(); copy.x += 20; copy.y += 20; items.push(copy); pushHistory(); draw();});
+document.getElementById('bringFront').addEventListener('click',()=>{if(!selectedId) return; const idx = items.findIndex(i=>i.id===selectedId); if(idx>=0){ const [it] = items.splice(idx,1); items.push(it); pushHistory(); draw();}});
+document.getElementById('sendBack').addEventListener('click',()=>{if(!selectedId) return; const idx = items.findIndex(i=>i.id===selectedId); if(idx>=0){ const [it] = items.splice(idx,1); items.unshift(it); pushHistory(); draw();}});
+
+// export/import
+document.getElementById('exportBtn').addEventListener('click',()=>{
+  const data = JSON.stringify({items,canvas:{w:canvas.width/DPR,h:canvas.height/DPR}},null,2);
+  const blob = new Blob([data],{type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download='room.json'; a.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById('importBtn').addEventListener('click',()=>{
+  try{
+    const ob = JSON.parse(document.getElementById('jsonArea').value);
+    if(ob.items){ items = ob.items; selectedId=null; pushHistory(); draw(); }
+  }catch(e){ alert('Invalid JSON'); }
+});
+
+// keyboard shortcuts
+window.addEventListener('keydown',(e)=>{
+  if(e.key==='Delete' || e.key==='Backspace'){ if(selectedId){ items = items.filter(i=>i.id!==selectedId); selectedId=null; pushHistory(); draw(); showProps(null);} }
+  if(e.key==='s' || e.key==='S'){ e.preventDefault(); document.getElementById('exportBtn').click(); }
+});
+
+// Canvas interaction
+canvas.addEventListener('pointerdown', onPointerDown);
+canvas.addEventListener('pointermove', onPointerMove);
+canvas.addEventListener('pointerup', onPointerUp);
+canvas.addEventListener('pointercancel', onPointerUp);
+canvas.addEventListener('dblclick', onDoubleClick);
+
+function toCanvasPos(e){
+  const rect = canvas.getBoundingClientRect();
+  return {x:(e.clientX-rect.left), y:(e.clientY-rect.top)};
+}
+
+function onPointerDown(e){
+  const p = toCanvasPos(e);
+  // if we have a tool selected -> place new item
+  if(currentTool){
+    const ft = FURNITURE_TYPES.find(t=>t.id===currentTool);
+    const it = {id:uid(), type:ft.id, x:p.x, y:p.y, scale:1, rotation:0, color:'#c0c0c0', w:ft.w, h:ft.h};
+    items.push(it); selectedId = it.id; currentTool = null; document.body.style.cursor='default'; pushHistory(); showProps(it); draw(); return;
+  }
+  // else check topmost item under pointer
+  const hit = hitTest(p.x,p.y);
+  if(hit){ selectedId = hit.id; showProps(hit); mode='dragging'; dragOffset.x = p.x - hit.x; dragOffset.y = p.y - hit.y; draw(); }
+  else { selectedId=null; showProps(null); draw(); }
+}
+
+function onPointerMove(e){
+  const p = toCanvasPos(e);
+  if(mode==='dragging' && selectedId){
+    const it = items.find(i=>i.id===selectedId); if(!it) return; it.x = p.x - dragOffset.x; it.y = p.y - dragOffset.y; draw();
+  }
+}
+
+function onPointerUp(e){ if(mode==='dragging'){ pushHistory(); } mode='idle'; }
+function onDoubleClick(e){ const p = toCanvasPos(e); const hit = hitTest(p.x,p.y); if(hit){ selectedId = hit.id; showProps(hit); colorInput.focus(); }}
+
+// hit test: consider item's bounding box transformed
+function hitTest(x,y){
+  for(let i=items.length-1;i>=0;i--){ const it=items[i]; if(pointInItem(x,y,it)) return it; }
+  return null;
+}
+function pointInItem(x,y,it){
+  // Transform point into item's local coordinates (reverse rotate/scale)
+  const dx = x - it.x; const dy = y - it.y;
+  const r = - (it.rotation||0) * Math.PI/180;
+  const cos = Math.cos(r), sin = Math.sin(r);
+  const lx = (dx * cos - dy * sin) / (it.scale||1);
+  const ly = (dx * sin + dy * cos) / (it.scale||1);
+  // check against half-width/height
+  return lx > -it.w/2 && lx < it.w/2 && ly > -it.h/2 && ly < it.h/2;
+}
+
+// Drawing
+function draw(){
+  // clear
+  ctx.clearRect(0,0,canvas.width/DPR,canvas.height/DPR);
+  // draw room background (floor + wall)
+  const W = canvas.width/DPR, H = canvas.height/DPR;
+  // wall
+  ctx.save(); ctx.fillStyle = '#f8fafc'; ctx.fillRect(0,0,W,H*0.6);
+  // floor
+  ctx.fillStyle = '#efe7db'; ctx.fillRect(0,H*0.6,W,H*0.4);
+  ctx.restore();
+
+  // draw rug grid or grid lines optionally
+  // draw items in order
+  items.forEach(it=>{
+    ctx.save();
+    ctx.translate(it.x, it.y);
+    ctx.rotate((it.rotation||0)*Math.PI/180);
+    ctx.scale(it.scale||1, it.scale||1);
+    // draw shadow
+    ctx.shadowColor = 'rgba(0,0,0,0.12)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4;
+    it.draw = it.draw || (FURNITURE_TYPES.find(t=>t.id===it.type).draw);
+    (it.draw)(ctx, 0, 0, 1, it.color || '#c0c0c0');
+    ctx.shadowColor = 'transparent';
+    // selection box
+    if(it.id === selectedId){
+      ctx.strokeStyle = '#2b8cff'; ctx.lineWidth = 1/DPR; ctx.setLineDash([6,4]); ctx.strokeRect(-it.w/2-6,-it.h/2-6,it.w+12,it.h+12);
+      // draw rotate handle
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#fff'; ctx.strokeStyle='#2b8cff'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(0,-it.h/2-28,8,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#2b8cff'; ctx.font='12px Arial'; ctx.textAlign='center'; ctx.fillText('⤾',0,-it.h/2-28+4);
+    }
+    ctx.restore();
+  });
+
+}
+
+// furniture draw functions (procedural shapes)
+function drawSofa(ctx,x,y,scale,color){
+  // center at x,y
+  const w = 160, h = 70; ctx.save(); ctx.translate(x,y); ctx.scale(scale,scale);
+  ctx.fillStyle = color; ctx.strokeStyle = '#a0a0a0'; ctx.lineWidth=1;
+  roundRect(ctx,-w/2,-h/2,w,h,10); ctx.fill(); ctx.stroke();
+  // cushions
+  ctx.fillStyle = shade(color,-12); roundRect(ctx,-w/3,-h/4,w/6,h/2,6); ctx.fill(); ctx.fillStyle = shade(color,-8); roundRect(ctx,0,-h/4,w/6,h/2,6); ctx.fill();
+  ctx.restore();
+}
+function drawTable(ctx,x,y,scale,color){ const w=110,h=70; ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+  ctx.fillStyle = shade(color,-6); roundRect(ctx,-w/2,-h/2,w,h,6); ctx.fill();
+  // legs
+  ctx.fillStyle = '#6b4f3b'; ctx.fillRect(-w/2+10,h/2-6,8,20); ctx.fillRect(w/2-18,h/2-6,8,20);
+  ctx.restore();}
+function drawBed(ctx,x,y,scale,color){ const w=180,h=120; ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+  ctx.fillStyle = shade(color,-8); roundRect(ctx,-w/2,-h/2,w,h,6); ctx.fill();
+  ctx.fillStyle = '#fff'; roundRect(ctx,-w/2+10,-h/2+10,w-20,40,4); ctx.fill();
+  ctx.restore();}
+function drawLamp(ctx,x,y,scale,color){ const w=36,h=80; ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+  ctx.fillStyle = '#e6c07c'; ctx.beginPath(); ctx.moveTo(-12,-10); ctx.quadraticCurveTo(0,-38,12,-10); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#6b6b6b'; ctx.fillRect(-4,-10,8,40);
+  ctx.restore();}
+function drawRug(ctx,x,y,scale,color){ const w=200,h=140; ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+  ctx.fillStyle = color; roundRect(ctx,-w/2,-h/2,w,h,14); ctx.fill();
+  ctx.restore();}
+function drawChair(ctx,x,y,scale,color){ const w=60,h=60; ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+  ctx.fillStyle = color; roundRect(ctx,-w/2,-h/2,w,h,8); ctx.fill(); ctx.restore();}
+function drawPlant(ctx,x,y,scale,color){ const w=48,h=80; ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+  // pot
+  ctx.fillStyle = '#a85a3a'; roundRect(ctx,-18,18,36,12,4); ctx.fill();
+  // leaves
+  ctx.fillStyle = color; ctx.beginPath(); ctx.ellipse(0,0,22,36,0,0,Math.PI*2); ctx.fill();
+  ctx.restore();}
+
+// small canvas helper
+function roundRect(ctx,x,y,w,h,r){ if(r===undefined) r=6; ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function shade(hex,percent){ // simple shade for preview
+  try{ const c = hexToRgb(hex); const f = (n)=>Math.max(0,Math.min(255,Math.round(n*(100+percent)/100))); return rgbToHex(f(c.r),f(c.g),f(c.b)); }catch(e){return hex;}}
+function hexToRgb(hex){ hex = hex.replace('#',''); if(hex.length===3) hex = hex.split('').map(ch=>ch+ch).join(''); return {r:parseInt(hex.substring(0,2),16),g:parseInt(hex.substring(2,4),16),b:parseInt(hex.substring(4,6),16)} }
+function rgbToHex(r,g,b){ return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join(''); }
+
+// history (simple)
+function pushHistory(){ history.push(JSON.stringify(items)); if(history.length>100) history.shift(); redoStack=[]; }
+function undo(){ if(history.length<=1) return; redoStack.push(history.pop()); const last = history[history.length-1]; items = JSON.parse(last); selectedId=null; draw(); }
+function redo(){ if(redoStack.length===0) return; const s = redoStack.pop(); history.push(s); items = JSON.parse(s); draw(); }
+
+// persisting draw references after import
+function reattachDraws(){ items.forEach(it=>{ const ft = FURNITURE_TYPES.find(t=>t.id===it.type); it.draw = ft.draw; }); }
+
+// initial setup
+function init(){
+  // fill canvas area size
+  const rectParent = canvas.parentElement.getBoundingClientRect();
+  // set canvas style dimensions
+  canvas.style.width = (rectParent.width - 24) + 'px';
+  canvas.style.height = (rectParent.height - 56) + 'px';
+  resizeCanvas();
+  // add initial empty history state
+  history = [JSON.stringify(items)]; redoStack=[];
+  // hook export/import area change to reattach after import
+  const jsonArea = document.getElementById('jsonArea');
+  jsonArea.addEventListener('input',()=>{});
+}
+
+init();
+
+// ensure draw function uses drawing fn from types when items loaded
+const originalSet = window.setInterval;
+// attach draw functions to any items created after import
+function ensureAttached(){ reattachDraws(); }
+
+// make canvas responsive to its container
+new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
+
+</script>
+</body>
+</html>
