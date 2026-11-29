@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ayden Knaggs</title>
+  <link rel="stylesheet" href="landscape.css" media="all and (orientation: landscape)">
+  <link rel="stylesheet" href="portrait.css" media="all and (orientation: portrait)">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+</head>
+<body>
+
+  <div class="content">
+
+    <div class="header">
+    <h1 class="wave-text">
+        <span>A</span><span>y</span><span>d</span><span>e</span><span>n</span><span>&nbsp;</span>
+    
+    
+        <span>K</span><span>n</span><span>a</span><span>g</span><span>g</span><span>s</span>
+    </h1>
+    
+    <nav class="navbar">
+    <div class="logo"></div>
+    <ul class="nav-links">
+
+      <li><a href="index.html">Home</a></li>
+      <li><a href="game_proj.html">Game Projects</a></li>
+      <li><a href="3d.html">3D</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="285.html">Interactive Audio</a></li>
+      <li><a href="372.html">Webpages</a></li>
+      
+    </ul>
+    </nav>
+
+        <img src="img/cloud1.png" id="cloud1">
+        <img src="img/cloud2.png" id="cloud2">
+        <img src="img/cloud3.png" id="cloud3">
+    </div>
+
+    <h2>Art 285: Interactive Audio Design</h2>
+    <br><br><br>
+
+    <h3>Project 1 and Project 2: Capture and Remix Your World</h3>
+    
+    <h3>"Kitchen Kit"</h3>
+    <p>This project consists of captured sounds from my everyday life, put together into an interesting beat. This was my first attempt at making music.</p>
+        <audio controls>
+            <source src="KNAGGS_a2/KNAGGS_a2.mp3" type="audio/mp3">
+            Your browser does not support the audio tag.
+        </audio>
+        <img src="KNAGGS_a2/KNAGGS_a2.png" class="a2img">
+    <br><br><br>
+
+    <h3>Project 3: Song Construction</h3>
+    <h3>"Interstellar Rave"</h3>
+    <p>I created an original song using samples from Garage Band and editing tools from Adobe Audition. The song is experimental, but has the structure of most songs: Intro, verse, chorus, bridge, etc. </p>
+        <audio controls>
+            <source src="KNAGGS_a3/KNAGGS_a3_INTERSTELLAR_RAVE.mp3" type="audio/mp3">
+            Your browser does not support the audio tag.
+        </audio>
+        <img src="KNAGGS_a3/KNAGGS_a3.png" class="a2img">
+    <br><br><br>
+
+    <h3>Project 4: Song Analysis Website</h3>
+    <p>This is an interactive representation of the song "Headlock" by artist Imogen Heap. This website includes labeled and clickable sections of the song, lyrics, and an audio player. The layout and design were made in Adobe Photoshop.</p>
+    <a href="KNAGGS_a4/index.html" target="_blank">Click here to open in a new tab</a>
+    <iframe src="KNAGGS_a4/index.html" width="1010" height="590"></iframe>
+    <br><br><br>
+
+    <h3>Project 5: Audio Game</h3>
+    <h3>"Pirate Treasure"</h3>
+    <p>This is a game that can be played using only audio cues. Each round, the player must listen to the sounds before determining which direction, using arrow keys, to get towards the goal. It has an added JavaScript Canvas to draw shapes for easier distinction between the audio clips.</p>
+    <a href="KNAGGS_a5/index.html" target="_blank">Click here to open in a new tab</a>
+    <iframe src="KNAGGS_a5/index.html" width="820" height="550"></iframe>
+    <br><br><br>
+
+    <h3>Project 6: Audio Visualizer</h3>
+    <h3>"Synth Your Wave"</h3>
+    <p>This last project is an audio visualizer that works with any audio or music file from your device. It uses a JavaScript Canvas to draw the shapes according to elements in the audio.</p>
+    <a href="KNAGGS_a6/index.html" target="_blank">Click here to open in a new tab</a>
+    <iframe src="KNAGGS_a6/index.html" width="1000" height="700"></iframe>
+    
+  </div>
+
+  <script>
+let gap = 20;       // spacing between dots
+let baseSize = 2;   // all dots start at this size
+let influence = 60; // radius around the mouse that affects dots
+
+function setup() {
+  let cnv = createCanvas(windowWidth, windowHeight);
+  cnv.position(0, 0);
+  cnv.style('position', 'fixed');
+  cnv.style('top', '0');
+  cnv.style('left', '0');
+  cnv.style('z-index', '-1');
+  noStroke();
+}
+
+function draw() {
+  clear(); // transparent background
+  drawDots();
+}
+
+function drawDots() {
+  for (let x = gap / 2; x < width; x += gap) {
+    for (let y = gap / 2; y < height; y += gap) {
+      // calculate distance from mouse
+      let d = dist(mouseX, mouseY, x, y);
+
+      // size grows based on distance, closer = bigger
+      let extra = 0;
+      if (d < influence) {
+        extra = map(d, 0, influence, 8, 0); // max growth = 15
+      }
+
+      let diameter = baseSize + extra;
+
+      fill(98 , 182 , 203);
+      circle(x, y, diameter);
+    }
+  }
+}
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+}
+  </script>
+
+</body>
+</html>

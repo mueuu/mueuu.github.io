@@ -1,0 +1,489 @@
+
+@font-face {
+    font-family: 'formiq';
+    src: url('fonts/formiq/FormiqDemo-Regular.otf');
+}
+
+/*pallete colors:
+    #BEE9E8
+    #62B6CB
+    #1B4965
+    #CAE9FF
+    #5FA8D3
+*/
+
+body {
+    margin: 0;
+    background: #BEE9E8;
+}
+
+.wave-text {
+    display: flex;
+
+}
+
+
+.wave-text span {
+    display: inline-block;
+    animation: wave 3s ease-in-out infinite;
+}
+
+.wave-text span:nth-child(1) { animation-delay: 0s; }
+.wave-text span:nth-child(2) { animation-delay: 0.1s; }
+.wave-text span:nth-child(3) { animation-delay: 0.2s; }
+.wave-text span:nth-child(4) { animation-delay: 0.3s; }
+.wave-text span:nth-child(5) { animation-delay: 0.4s; }
+
+.wave-text span:nth-child(6) { animation-delay: 0.0s; } /* SPACE */
+
+.wave-text span:nth-child(7)  { animation-delay: 0.5s; }
+.wave-text span:nth-child(8)  { animation-delay: 0.6s; }
+.wave-text span:nth-child(9)  { animation-delay: 0.7s; }
+.wave-text span:nth-child(10) { animation-delay: 0.8s; }
+.wave-text span:nth-child(11) { animation-delay: 0.9s; }
+.wave-text span:nth-child(12) { animation-delay: 0.99s; }
+
+@keyframes wave {
+    0%, 100% { transform: translateY(0);}
+    50% { transform: translateY(-10px);}
+    
+}
+
+.header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient( #62B6CB,#BEE9E8, #FFFFFF) ;
+    width: 975px;
+    height: 180px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    z-index: 5;
+}
+
+.content {
+    padding: 20px;
+    display: flex;
+    margin: 0 auto;
+    width: 1000px;
+    min-height: 100vh;
+    height: auto;
+    overflow: visible;
+    background-color: white;
+    flex-direction: column;
+    z-index: 1;
+}
+
+#cloud1 {
+    position: absolute;
+    width: 200px;
+    top: 110px;
+    left: -200px;
+    z-index:3;
+    animation: cloud1 40s infinite;
+    animation-delay: 5s;
+}
+
+#cloud2 {
+    position: absolute;
+    width: 150px;
+    top: 130px;
+    left: -200px;
+    z-index: 2;
+    animation: cloud1 40s infinite;
+    animation-delay: 15s;
+    opacity: 75%;
+}
+
+#cloud3 {
+    position: absolute;
+    width: 130px;
+    top: 140px;
+    left: -200px;
+    z-index: 2;
+    animation: cloud1 40s infinite;
+    animation-delay: 25s;
+    opacity: 75%;
+    z-index: 11;
+    pointer-events: none;
+}
+
+@keyframes cloud1 {
+    0% {}
+    50% {}
+    100% {transform: translateX(1500px)}
+    
+}
+
+h1 {
+    font-family: 'formiq', sans-serif;
+    margin: 40px auto 0 auto;
+    font-size: 3.5em;
+    color: #1B4965;
+    z-index: 10;
+}
+
+h2 {
+    font-family: 'formiq', sans-serif;
+    margin: 40px auto 0 auto;
+    color: #1B4965;
+    z-index: 10;
+}
+
+h3 {
+    font-family: 'formiq', Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    margin-left: 50px;  
+    font-weight: bold;  
+    z-index: 10;
+    width: 900px;
+}
+
+h4 {
+    font-family: 'formiq', sans-serif;
+    margin: 20px auto 0 auto;
+    font-weight: normal;
+    z-index: 10;
+}
+
+h5 {
+    font-family: 'formiq', Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 1.2em;
+    font-weight: normal;
+    letter-spacing: 1px;
+    width: 500px;
+    margin-left: 50px;
+    margin-top: 100px;
+    color: #166088;
+}
+
+
+p {
+    margin-left: 50px;
+    margin-right: 50px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    z-index: 10;
+}
+
+nav {
+  margin: 20px auto 0 auto;
+  padding: 10px 20px;
+  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  z-index: 5;
+}
+
+audio {
+    height: 30px;
+    width: 800px;
+    margin: 20px auto 0 auto;   
+}
+
+iframe {
+    margin: 20px auto 0 auto;
+}
+
+.aboutme {
+    display: flex;
+    flex-direction: row;
+    margin: 0 auto;
+}
+#portrait {
+    width: 250px;
+    filter: hue-rotate(-10deg);
+}
+
+.a2img {
+    width: 800px;
+    margin: 10px auto 0 auto;
+}
+
+.nav-links {
+  font-family: 'formiq', sans-serif;
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  transition: transform ease-in-out 0.3s;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+}
+
+.nav-links a:hover {
+  color: #FFFFFF;
+  transition: .2s ;
+  background-color: #62B6CB;
+  padding: 10px;
+  border-radius: 50px;
+}
+.nav-links a:active {
+    background-color: #166088;
+}
+#project3 {
+    width: 200px;
+    transition: .5s;
+    opacity: 50%;
+}
+#project3:hover {
+    transform: scale(1.1);
+    opacity: 100%;
+}
+#project3:active {
+    filter: brightness(50%);
+    transition: 0s;
+}
+
+
+#project5 {
+    width: 200px;
+    transition: .5s;
+    opacity: 50%;
+}
+#project5:hover {
+    transform: scale(1.1);
+    opacity: 100%;
+}
+#project5:active {
+    filter: brightness(50%);
+    transition: 0s;
+}
+
+
+#project6 {
+    width: 200px;
+    transition: .5s;
+    opacity: 50%;
+}
+#project6:hover {
+    transform: scale(1.1);
+    opacity: 100%;
+}
+#project6:active {
+    filter: brightness(50%);
+    transition: 0s;
+}
+
+.projects {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+#goblins_title {
+    width: 450px;
+    transition: transform 0.3s ease;
+}
+#goblins_title:hover{
+    transform: scale(1.1);
+}
+
+#siku_title {
+    width: 400px;
+    transition: transform 0.3s ease;
+}
+#siku_title:hover {
+    transform: scale(1.1);
+}
+
+.recent-projects {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    margin-top: 10px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    margin-top: 50px;
+    
+}
+
+.gallery img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+}
+
+
+
+#zoom-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+#zoom-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#zoom-img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 4px;
+}
+
+.GloryForGoblins {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: left;
+    margin-top: 20px;
+    video {
+        padding-left: 50px;
+    }
+}
+
+#goblins_title_2 {
+    width: 500px;
+}
+
+#goblins_progress {
+    height: 400px;
+    width: fit-content;
+    padding: 20px;
+    padding-left: 50px;
+}
+#goblins_progress_1 {
+    height: 300px;
+    width: fit-content;
+    padding: 20px;
+    padding-left: 30px;
+}
+
+
+.game-projects {
+    
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding-top: 40px;
+}
+
+#goblins_title_3 {
+    height: 250px;
+    width: fit-content;
+    transition: transform ease 0.3s;
+}
+
+#riddle_title {
+    height: 230px;
+    width: fit-content;
+    transition: transform ease 0.3s;
+}
+
+#goblins_title_3:hover{
+    transform: scale(1.1);
+}
+
+#riddle_title:hover{
+    transform: scale(1.1);
+}
+
+.extras {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+#riddle_title_2 {
+    height: 250px;
+    padding: 30px;
+    padding-left: 50px;
+}
+
+.family_photos {
+    display: flex;
+    flex-direction: row;
+    justify-content: left;
+    padding-left: 30px;
+
+}
+#familyphotos {
+    height: 200px;
+    padding: 20px;
+}
+
+.character_sheets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+#char_sheets {
+    height: 320px;
+    width: fit-content;
+    padding: 20px;
+}
+
+#char_icons {
+    width: 600px;
+    justify-self: right;
+    padding-right: 50px;
+    padding-top: 50px;
+}
+#itchlogo {
+    height: 50px;
+    width: fit-content;
+    padding-left: 50px;
+    transition: transform ease 0.3s;
+}
+#itchlogo:hover {
+    transform: scale(1.2);
+
+}
+.itchpage {
+    display: flex;
+    flex-direction: row;
+}
+
+.character_model {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+#char_model {
+    height: 300px;
+    width: fit-content;
+    padding: 10px;
+}
+
+.cube_anim {
+    video {padding-left: 20px;}
+}
+
+.ball_walk {
+    video {padding-left: 20px;}
+}
+
+.seuss {
+    video {padding-left: 20px;}
+    img {height: 240px; width: fit-content; padding-left: 20px;
+    }
+}
