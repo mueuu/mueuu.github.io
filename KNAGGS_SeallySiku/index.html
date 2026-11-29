@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Seally Siku</title>
+        <link rel="icon" type="image/png" href="img/fact-button.png">
+        <link href="wide.css" type="text/css" rel="stylesheet" media="all and (min-width:1400px)">
+        <link href="medium.css" type="text/css" rel="stylesheet" media="all and (max-width:1399px)">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.10.4/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.10.4/ScrollTrigger.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery-ui.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.10.4/Draggable.min.js"></script>
+
+    </head>
+
+    <body>
+
+        <div id="loading-screen">
+            <img id="loading-gif" src="img/seal-loading.jpg" alt="Loading...">
+            <img id="play-btn" src="img/play-button.png" alt="Play">
+        </div>
+
+        <div class="wrapper">
+
+            <section class="panel1" id="frame1">
+                <h2 id="panel1_h2">Start Scrolling!</h2>
+                <img id="icecap1" class="icecap" src="img/icecap1.png">
+                <img id="icecap2" class="icecap" src="img/icecap2.png">
+                <img id="icecap3" class="icecap" src="img/icecap3.png">
+                <img id="icecap4" class="icecap" src="img/icecap4.png">
+                <img id="icecap5" class="icecap" src="img/icecap5.png">
+                <img id="icecap6" class="icecap" src="img/icecap6.png">
+                <img id="icecap7" class="icecap" src="img/icecap7.png">
+                <img id="icecap8" class="icecap" src="img/icecap8.png">
+                <img id="icecap9" class="icecap" src="img/icecap9.png">
+                <img id="title-img" src="img/Title_img.png" alt="Seally Siku">
+            </section>
+
+            <div id="start1"></div>
+
+            <section class="panel2" id="frame2">
+                <img id="water" src="img/water.png">
+                <img id="globe" src="img/globe.png">
+                <h2 id="panel2_h2">On a land of floating snow lives one of many round, blubbery creatures: the harp seal.</h2>
+            </section>
+            
+            <div id="start2"></div>
+            
+            <section class="panel3" id="frame3">
+                <h2 id="panel3_h2">This baby seal, Siku, is born in the spring. Her fur looks like soft clouds and is called ‘lanugo’. This fur keeps her warm in the cold arctic climate.</h2>
+                <img id="fact-button" src="img/fact-button.png">
+                <img id="sound-button" src="img/sound-button.png">
+                <audio id="seal-sound" src="sound/harpsealpup.mp3"></audio>
+                <img id="ice_1" src="img/ice_1.png">
+                <img id="mama_1" src="img/mamaseal1.png">
+                <img id="siku_1" src="img/siku1.png">
+                <h3 id="panel3_h3">Siku (SEE-koo) means Ice in Greenlandic.</h3>
+            </section>
+
+            <div id="start3"></div>
+
+            <section class="panel4" id="frame4">
+                <h2 id="panel4_h2">Siku will nurse from her mother for around 12 days. Her mother's milk is rich with nutrients that will help her grow big and strong.</h2>
+                <img id="siku_2" src="img/siku2.png">
+                <img id="mama_2" src="img/mamaseal2.png">
+                <img id="hearts" src="img/hearts.png">
+                <h3 id="panel4_h3">Bring Siku to her mom! (click + drag)</h3>
+                
+            </section>
+
+            <div id="start4"></div>
+
+            <section class="panel5" id="frame5">
+                <h2 id="panel5_h2">As Siku gets bigger, her mother teaches her how to swim. Siku cannot swim for long in the cold water.</h2>
+                <h3 id="panel5_h3">Siku breathes air, so she can only hold her breath for about 5 minutes at a time.</h3>
+                <img id="ice_2" src="img/ice_2.png">
+                <img id="mama_3" src="img/mamaseal3.png">
+                <img id="siku_3" src="img/siku3.png">
+                <img id="fish" src="img/fish.png">
+            </section>
+
+            <div id="start5"></div>
+
+            <section class="panel6" id="frame6">
+                <h2 id="panel6_h2_1">When Siku has nursed long enough and can swim, her mother must leave her behind. </h2>
+                <h2 id="panel6_h2_2">Even though Siku will miss the care of her mother, she must survive on her own.</h2>
+                <img id="mama_4" src="img/mamaseal4.png">
+                <img id="siku_4" src="img/siku4.png">
+            </section>
+
+            <div id="start6"></div>
+
+            <section class="panel7" id="frame7">
+                <img id="ice_3" src="img/ice_3.png">
+                <img id="ice_4" src="img/ice_4.png">
+                <img id="siku_5" src="img/siku5.png">
+                <h2 id="panel7_h2">While keeps growing, Siku will depend on the ice caps to survive and swim to catch her fishy food.</h2>
+                <h3 id="panel7_h3">The ice caps break apart and melt due to rising temperatures and sea storms, which make it harder for harp seals to survive.</h3>
+                <h2 id="panel7_h2_2">Little does she know, dangers hide on the ice and in the water...</h2>
+                <img id="fact-button-2" src="img/fact-button.png">
+            </section>
+
+            <div id="start7"></div>
+
+            <section class="panel8" id="frame8">
+                <img id="ice_5" src="img/ice_5.png">
+                <img id="siku_6" src="img/siku6.png">
+                <img id="polar_bear" src="img/polar-bear.png">
+                <img id="ice_6" src="img/ice_5.png">
+                <h2 id="panel8_h2_1">Siku's first encounter with danger is something big… scary… a polar bear! The polar bear sniffs the air, inching closer to Siku's sunny resting spot. When she knows she's been spotted, it's time to make her getaway.</h2>
+                <h2 id="panel8_h2_2">Siku bounces on her soft tummy to move, called "galumphing". The polar bear swings his fierce paw. Swoosh! Siku galumphs away, right before the ice cracks!</h2>
+            </section>
+
+            <div id="start8"></div>
+
+            <section class="panel9" id="frame9">
+                <img id="ice_7" src="img/ice_1.png">
+                <img id="siku_7" src="img/siku7.png">
+                <img id="siku_8" src="img/siku8.png">
+                <h2 id="panel9_h2">After the encounter with the terrible polar bear, Siku's soft white fur begins to change. This new fur is much better suited for swimming.</h2>
+                <h3 id="panel9_h3">Click & Drag!</h3>
+                <div class="drag-container">
+                    <div class="drag-track">
+                        <div id="dragBar"></div>
+                    </div>
+                </div>
+            </section>
+
+            <div id="start9"></div>
+
+            <section class="panel10" id="frame10">
+                <h2 id="panel10_h2_1">There are many new discoveries to be found under the water. As Siku adventures on her own, she is soon approached by a new danger…the Greenland shark!</h2>
+                <h2 id="panel10_h2_2">With rough, pebble-gray skin, the Greenland shark is hard to spot in the deep water. As Siku chases her next meal, this Greenland shark chases after.</h2>
+                <h2 id="panel10_h2_3">Luckily, before the sharp jaws catch her hind flippers, she jumps out of the water with a big</h2>
+                <h2 id="panel10_h2_4">SPLASH!</h2>
+                <img id="ice_8" src="img/ice_1.png">
+                <img id="shark" src="img/shark.png">
+                <img id="siku_9" src="img/siku9.png">
+            </section>
+
+            <div id="start10"></div>
+
+            <section class="panel11" id="frame11">
+                <h2 id="panel11_h2_1">When Siku is resting on the ice, she thinks of what other dangers could be out in the ocean. She wonders, too, if her mother will ever find her again.</h2>
+                <h2 id="panel11_h2_2">In the distance, Siku sees another creature. The animal bounces slowly towards Siku, and she recognizes a similar face.</h2>
+                <img id="siku_10" src="img/siku10.png">
+                <img id="ice_9" src="img/ice_6.png">
+                <img id="ice_10" src="img/ice_7.png">
+                <img id="ice_11" src="img/ice_8.png">
+            </section>
+
+            <div id="start11"></div>
+
+            <section class="panel12" id="frame12">
+                <h2 id="panel12_h2">Siku and this new friend bump noses. This seal is named Nuiaq, and she looks into Siku's big, bright eyes. Nuiaq lets out a soft cooing noise.</h2>
+                <h3 id="panel12_h3">Nuiaq (NOO-ee-ahk) means Cloud in Greenlandic.</h3>
+                <img id="siku_12" src="img/siku11.png">
+                <img id="nuiaq_1" src="img/Nuiaq1.png">
+                <img id="fact-button-3" src="img/fact-button.png">
+            </section>
+            <div id="start12"></div>
+
+            <section class="panel13" id="frame13">
+                <img id="siku_13" src="img/siku11.png">
+                <img id="nuiaq_2" src="img/Nuiaq1.png">
+                <img id="fish2" src="img/fish2.png">
+                <h2 id="panel13_h2_1">The spark is instant! Siku and Nuiaq are best friends, delighted after spending weeks alone in the big open world.</h2>
+                <h2 id="panel13_h2_2">After one more brush of their noses, the two dive into the arctic water, hunting for food to eat and new journeys to make.</h2>
+            </section>
+            <div id="start13"></div>
+
+            
+        </div>
+
+        <script>
+            
+
+            //disables scrolling
+            document.body.classList.add("no-scroll");
+
+            //loading timeline
+            let loadTL = gsap.timeline();
+
+            //waiting time
+            loadTL.to({}, { duration: 3});
+
+            //shows play button and makes it clickable
+            loadTL.to("#play-btn", { 
+                opacity: 1, 
+                duration: 1, 
+                onStart: () => { 
+                    document.getElementById("play-btn").style.pointerEvents = "auto";
+                } 
+            });
+
+            //clicking the play button removes the no-scroll class and fades out the loading screen
+            document.getElementById("play-btn").addEventListener("click", () => { 
+                document.body.classList.remove("no-scroll"); 
+                gsap.to("#loading-screen", { 
+                    opacity: 0, 
+                    duration: 1, 
+                    onComplete: () => { 
+                        document.getElementById("loading-screen").style.display = "none"; 
+                    } 
+                }); 
+            });
+
+            gsap.registerPlugin(ScrollTrigger); //calls the scrolltrigger plugin
+                
+            gsap.defaults({
+                ease: "circ.out",
+                duration: 1,
+            });
+
+            //movement 1
+            let timlin1 = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#start1",
+                    start: "top 110%",
+                    end: "bottom 100%",
+                    scrub: 1,
+                    toggleActions: "restart none reverse none",
+                    
+                }
+            });
+
+            timlin1.to("#panel1_h2", {
+                opacity:0,
+            })
+            timlin1.to("#title-img", {
+                opacity:1,
+            })        
+
+            timlin1.to(".icecap", {
+                x:"1vw", 
+                y:-30, 
+                opacity:1,
+                stagger: 0.1,
+            }, "<");
+
+            //movement 2
+            let timlin2 = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#start2",
+                    start: "top 150%",
+                    end: "bottom 100%",
+                    scrub:1,
+                    toggleActions: "restart none reverse none",
+                    
+                }
+            });
+
+            timlin2.to("#globe", {
+                opacity:1,
+                y: 200,
+            })
+
+            .to("#panel2_h2", {
+                opacity:1,
+                x: 200,
+            });
+
+            //movement 3
+            let timlin3 = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#start3",
+                    start: "top 200%",
+                    end: "bottom 90%",
+                    scrub:1,
+                    toggleActions: "restart none reverse none",
+                    
+                }
+            });
+
+            timlin3.to("#mama_1", {
+                x:100,
+                opacity:1,
+            })
+            
+            
+            .to("#siku_1", {
+                x: 600,
+            }, "<")
+
+            .to("#panel3_h2", {
+                x:-480,
+            }, "<")
+
+            .to("#fact-button", {
+                right:100,
+                opacity: 1,
+            }, "<")
+
+            .to("#sound-button", {
+                left:100,
+                opacity: 1,
+            }, "<");
+
+            document.getElementById("fact-button").addEventListener("click", () => {
+                gsap.to("#panel3_h3", {
+                    right: 230,
+                    opacity: 1,
+                    duration: 1,
+                    ease: "power2.out"
+                });
+            });
+
+            document.getElementById("sound-button").addEventListener("click", () => {
+                document.getElementById("seal-sound").play();
+                });
+            
+            //movement 4
+
+            let timlin4 = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#start4",
+                    start: "top 200%",
+                    end: "bottom 90%",
+                    scrub:1,
+                    toggleActions: "restart none reverse none",
+                    
+                }
+            })
+
+            .to("#siku_2", {
+                opacity: 1,
+            }, "<")
+            .to("#mama_2", {
+                opacity:1,
+            }, "<")
+            .to("#panel4_h2", {
+                x:480,
+                opacity:1,
+            }, "<")
+            .to("#panel4_h3", {
+                x:300,
+                opacity:1,
+            })
+
+            //drag siku function
+            $(function() {
+                $( "#siku_2").draggable({
+                    axis: "x",
+                    drag: function(event, ui) {
+                        const minX = 40; //starting position
+                        const maxX = 400; //end of drag area
+
+                        if (ui.position.left < minX){
+                            ui.position.left = minX;
+                        }
+                        if (ui.position.left > maxX) {
+                            ui.position.left = maxX;
+
+                            //disable drag once maxX is reached 
+                            $(this).draggable("disable");
+                            //show heart
+                            $("#hearts").css("opacity", 1);
+                        }
+                    }
+                });
+            });
+
+            //frame5 animation
+            let timlin5 = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#start5",
+                    start: "top 200%",
+                    end: "bottom 90%",
+                    scrub: 2,
+                    toggleActions: "restart none none none",
+                    
+                },
+            })
+
+            .to("#mama_3", {
+                keyframes: [
+                    {x: -300, y: 200},
+                    {x: -700, y: 400},
+                    {x: -1000, y: 500},
+                    {x: -1200, y: 600},
+                ],
+                ease: "sine",
+                opacity:1,
+            }, "<")
+
+            .to("#siku_3", {
+                keyframes: [
+                    {x: 0, y: 0},
+                    {x: -100, y: 200},
+                    {x: -400, y: 300},
+                    {x: -800, y: 600},
+                ],
+                ease: "sine",
+                opacity:1,
+            }, "<")
+
+            .to("#fish", {
+                keyframes: [
+                    {x: -300, y: 100},
+                    {x: -700, y: 150},
+                    {x: -1000, y: 200},
+                    {x: -1300, y: 250},
+
+                ],
+                ease: "sine",
+                opacity:.7,
+            }, "<")
+
+            .to("#panel5_h2", {
+                x: -400,
+                opacity:1,
+            })
+            .to("#panel5_h3", {
+                x: -420,
+                opacity:1,
+            })
+
+            //frame 6
+            let timlin6 = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#start6",
+                    start: "top 250%",
+                    end: "bottom 100%",
+                    scrub: 1,
+                    toggleActions: "restart none reverse none",
+                    
+                },
+            })
+            
+            .to("#mama_4", {
+                opacity: 1,
+                x:700,
+            })
+            .to("#panel6_h2_1", {
+                opacity: 1,
+                x: 1200,
+            })
+            .to("#siku_4", {
+                opacity: 1,
+                x:-600,
+            })
+            .to("#panel6_h2_2", {
+                opacity: 1,
+                x:-800,
+            })
+
+            //frame 7
+            let timlin7 = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#start7",
+                    start: "top 300%",
+                    end: "bottom 100%",
+                    scrub: 1,
+                    toggleActions: "restart none reverse none",
+                    
+                },
+            })
+
+            .to("#ice_3", {
+                opacity:1,
+                y: 100,
+            })
+
+            .to("#panel7_h2", {
+                opacity:1,
+                x: 550,
+            })
+
+            .to("#siku_5", {
+                keyframes: [
+                    {x: 0, y:0},
+                    {x: -130, y:53},
+                    {x: -260, y:226},
+                    {x: -390, y:239},
+                    {x: -520, y:412},
+                    {x: -650, y:465},
+                    
+                ],  
+                ease: "sine",
+                opacity:1,
+            })
+            .to("#panel7_h2_2", {
+                x: 600,
+                opacity:1,
+            })
+
+            document.getElementById("fact-button-2").addEventListener("click", () => {
+                gsap.to("#panel7_h3", {
+                    x: -250,
+                    opacity: 1,
+                    duration: 1,
+                    ease: "power2.out"
+                });
+            })
+
+            //frame 8
+            let timlin8 = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#start8",
+                    start: "top 250%",
+                    end: "bottom 200%",
+                    scrub: 5,
+                    toggleActions: "restart none reverse none",
+                    
+                },
+            })
+            .to("#ice_5", {
+                opacity:1,
+                x: 200,
+            })
+            .to("#panel8_h2_1", {
+                opacity:1,
+                x: 300,
+            },"+=1")
+
+            .to("#polar_bear", {
+                opacity:1,
+                x: -200,
+                duration:10,
+            },"+=1")
+            .to("#siku_6", {
+                opacity:1,
+                x: 200,
+                duration:10,
+            },"+=4")
+            .to("#ice_6", {
+                opacity:1,
+                x: -200,
+                duration: 4,
+            },"+=4")
+            .to("#panel8_h2_2", {
+                opacity:1,
+                x: -450,
+            },"+=1")
+
+            gsap.registerPlugin(Draggable);
+            const maxX = 360; // container width - bar width
+
+            Draggable.create("#dragBar", {
+                type: "x",
+                bounds: ".drag-track",
+                onDrag: function () {
+                    const progress = this.x / maxX;
+                    gsap.to("#siku_8", {
+                    opacity: progress,
+                    overwrite: true
+                    });
+                }
+            })
+
+            let timlin9 = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#start9",
+                    start: "top 250%",
+                    end: "bottom 120%",
+                    scrub: 1,
+                    toggleActions: "restart none reverse none",
+                },
+            })
+
+            .to("#panel9_h2", {
+                opacity:1,
+                duration: 4,
+                delay: 10,
+            })
+            .to("#panel9_h3", {
+                opacity:1,
+                duration:4,
+                delay: 20,
+                y:80,
+            })
+
+            let timlin10 = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#start10",
+                    start: "top 200%",
+                    end: "bottom 120%",
+                    scrub: 1,
+                    toggleActions: "restart none reverse none",
+                },
+            })
+            .to("#panel10_h2_1", {
+                y: 200,
+                
+                duration: 10,
+            })
+            .to("#shark", {
+                opacity:1,
+                x: 500,
+                y: 300,
+                duration: 10,
+                
+                rotation: -10,
+            },"+=1")
+            .to("#siku_9", {
+                opacity:1,
+                y: -400,
+                x: 100,
+                duration: 10,
+                rotation: -20,
+            },"+=1")
+            .to("#panel10_h2_2", {
+                opacity:1,
+            
+                duration: 10,
+            },"+=3")
+            .to("#panel10_h2_3", {
+                opacity:1,
+                
+                duration: 10,
+            },"+=3")
+            .to("#panel10_h2_4", {
+                opacity:1,
+                rotation: -10,
+                duration: 10,
+            },"+=3")
+
+            let timlin11 = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#start11",
+                    start: "top 200%",
+                    end: "bottom 120%",
+                    scrub: 1,
+                    toggleActions: "restart none reverse none",
+                },
+            })
+            .to("#panel11_h2_1", {
+                opacity:1,
+                x: 700,
+                
+                duration: 5,
+            })
+            .to("#ice_9", {
+                opacity:1,
+                duration: 5,
+            })
+            .to("#ice_10", {
+                opacity:1,
+                duration: 5,
+            })
+            .to("#ice_11", {
+                opacity:1,
+                duration: 5,
+            })
+            .to("#siku_10", {
+                opacity:1,
+                duration: 10,
+                x: 250,
+            })
+            .to("#panel11_h2_2", {
+                opacity:1,
+                duration: 5,
+                x: -200,
+            })
+
+            let timlin12 = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#start12",
+                    start: "top 200%",
+                    end: "bottom 120%",
+                    scrub: 1,
+                    toggleActions: "restart none reverse none",
+                },
+            })
+            .to("#panel12_h2", {
+                opacity:1,
+                duration: 10,
+                x: 300,
+            })
+            .to("#siku_12", {
+                opacity:1,
+                duration: 10,
+                x: 270,
+                y: -450,
+                rotation: 20,
+            })
+            .to("#nuiaq_1", {
+                opacity:1,
+                duration: 10,
+                x: -230,
+                y: 100,
+                rotation: 20,
+            }, "<")
+            .to("#fact-button-3", {
+                opacity:1,
+                duration: 10,
+            })
+
+            document.getElementById("fact-button-3").addEventListener("click", () => {
+                gsap.to("#panel12_h3", {
+                    x: -300,
+                    opacity: 1,
+                    duration: 1,
+                    ease: "power2.out"
+                });
+            });
+
+            let timlin13 = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#start13",
+                    start: "top 200%",
+                    end: "bottom 120%",
+                    scrub: false,
+                    toggleActions: "restart none reverse none",
+                },
+            })
+            .to("#panel13_h2_1", {
+                opacity:1,
+                duration: 1,
+            })
+            .to("#nuiaq_2", {
+                opacity:1,
+                duration: 1,
+            })
+            .to("#siku_13", {
+                opacity:1,
+                duration: 1,
+            })
+            .to("#panel13_h2_2", {
+                opacity:1,
+                duration: 1,
+            })
+
+            ScrollTrigger.create({
+                trigger: "#start13",
+                start: "top 200%",
+                onEnter: () => document.querySelector("#fish2").classList.add("fish-start"),
+                onLeaveBack: () => document.querySelector("#fish2").classList.remove("fish-start")
+                })
+
+        </script>
+    </body>
+
+
+</html>
