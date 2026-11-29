@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ayden Knaggs</title>
+  <link rel="stylesheet" href="landscape.css" media="all and (orientation: landscape)">
+  <link rel="stylesheet" href="portrait.css" media="all and (orientation: portrait)">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+
+</head>
+<body>
+
+    <div class="content">
+
+    <div class="header">
+    <h1 class="wave-text">
+        <span>A</span><span>y</span><span>d</span><span>e</span><span>n</span><span>&nbsp;</span>
+    
+    
+        <span>K</span><span>n</span><span>a</span><span>g</span><span>g</span><span>s</span>
+    </h1>
+    
+    <nav class="navbar">
+    <div class="logo"></div>
+    <ul class="nav-links">
+
+      <li><a href="index.html">Home</a></li>
+      <li><a href="game_proj.html">Game Projects</a></li>
+      <li><a href="3d.html">3D</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+
+      <li><a href="372.html">Webpages</a></li>
+    
+    </ul>
+    </nav>
+
+        <img src="img/cloud1.png" id="cloud1">
+        <img src="img/cloud2.png" id="cloud2">
+        <img src="img/cloud3.png" id="cloud3">
+    </div>
+
+    <h2>3D Modeling and Animation</h2>
+
+    <h5>Original Character Model 11/2026</h5>
+    <div class="character_model">
+        <img src="img/3d_models/face.png" id="char_model">
+        <img src="img/3d_models/angle.png" id="char_model">
+        <img src="img/3d_models/front.png" id="char_model">
+        <img src="img/3d_models/side.png" id="char_model">
+        <img src="img/3d_models/sheet_front.png" id="char_model">
+        <img src="img/3d_models/sheet_side.png" id="char_model">
+    </div>
+
+    <h5>Cube Animation 11/2026</h5>
+    <div class="cube_anim">
+        <video width="420" height="280" controls>
+        <source src="img/3d_models/cube_animate.10.mp4" type="video/mp4" id="cubeanim">
+        Your browser does not support the video tag.
+        </video>
+    </div>
+    <h5>Ball Walk Cycle 10/2026</h5>
+    <div class="ball_walk">
+        <video width="420" height="280" controls>
+        <source src="img/3d_models/walk_3.mp4" type="video/mp4" id="ballwalk">
+        Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <h5>Dr. Seuss Contraption 9-10/2026</h5>
+    <div class="seuss">
+        <video width="420" height="240" controls>
+        <source src="img/3d_models/Seuss_UV.mp4" type="video/mp4" id="seussanim">
+        Your browser does not support the video tag.
+        </video>
+        <img src="img/3d_models/Render1.jpg">
+    </div>
+
+
+    <script>
+    //this effect is in the margins of the page
+    //I found the effect from: https://p5js.org/examples/repetition-noise/ 
+    //I asked ChatGPT for help with modifying the JS to my liking
+
+    let gap = 20;       // spacing between dots
+    let baseSize = 2;   // base size of the dots
+    let influence = 60; // radius around the mouse that affects dots
+
+    function setup() {
+    let cnv = createCanvas(windowWidth, windowHeight);
+    cnv.position(0, 0);
+    cnv.style('position', 'fixed');
+    cnv.style('top', '0');
+    cnv.style('left', '0');
+    cnv.style('z-index', '-1');
+    noStroke();
+    }
+
+    function draw() {
+    clear(); // transparent background
+    drawDots();
+    }
+
+    function drawDots() {
+    for (let x = gap / 2; x < width; x += gap) {
+        for (let y = gap / 2; y < height; y += gap) {
+        // calculate distance from mouse
+        let d = dist(mouseX, mouseY, x, y);
+
+        // size grows based on distance
+        let extra = 0;
+        if (d < influence) {
+            extra = map(d, 0, influence, 8, 0);
+        }
+
+        let diameter = baseSize + extra;
+
+        fill(98 , 182 , 203);
+        circle(x, y, diameter);
+        }
+    }
+    }
+
+    function windowResized() {
+    resizeCanvas(windowWidth, windowHeight);
+    }
+  </script>
+
+</body>
+</html>
